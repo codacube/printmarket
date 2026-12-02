@@ -1,12 +1,13 @@
 // frontend/src/lib/supabase.ts
 import { createServerClient, parseCookieHeader } from "@supabase/ssr";
 import type { AstroCookies } from "astro";
+import type { Database } from "./types";
 
 export function createSupabaseServerClient(
   request: Request,
   cookies: AstroCookies,
 ) {
-  return createServerClient(
+  return createServerClient<Database>(
     import.meta.env.PUBLIC_SUPABASE_URL,
     import.meta.env.PUBLIC_SUPABASE_ANON_KEY,
     {

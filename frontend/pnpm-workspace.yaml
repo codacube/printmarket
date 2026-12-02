@@ -1,13 +1,15 @@
+packages:
+  - "."
 allowBuilds:
   esbuild: true
   workerd: true
 minimumReleaseAgeExclude:
-  - '@astrojs/internal-helpers@0.13.3'
-  - '@astrojs/runtime@0.1.3'
-  - '@astrojs/vite-plugin-astro@0.1.4'
+  - "@astrojs/internal-helpers@0.13.3"
+  - "@astrojs/runtime@0.1.3"
+  - "@astrojs/vite-plugin-astro@0.1.4"
   - astro@7.4.14
-  - '@astrojs/cloudflare@14.4.10'
-  - '@astrojs/underscore-redirects@1.0.5'
-  - '@cloudflare/workers-utils@0.60.0'
+  - "@astrojs/cloudflare@14.4.10"
+  - "@astrojs/underscore-redirects@1.0.5"
+  - "@cloudflare/workers-utils@0.60.0"
   - miniflare@5.20261129.0-beta
   - wrangler@4.170.0

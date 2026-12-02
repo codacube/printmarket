@@ -1,14 +1,13 @@
 import { defineMiddleware } from "astro:middleware";
+import { env } from "cloudflare:workers";
 import { createServerClient, parseCookieHeader } from "@supabase/ssr";
 import type { Database } from "./lib/types";
 
 export const onRequest = defineMiddleware(async (context, next) => {
-  const runtimeEnv = (context.locals as any).runtime?.env ?? {};
   const supabaseUrl =
-    runtimeEnv.PUBLIC_SUPABASE_URL || import.meta.env.PUBLIC_SUPABASE_URL;
+    env.PUBLIC_SUPABASE_URL || import.meta.env.PUBLIC_SUPABASE_URL;
   const supabaseAnonKey =
-    runtimeEnv.PUBLIC_SUPABASE_ANON_KEY ||
-    import.meta.env.PUBLIC_SUPABASE_ANON_KEY;
+    env.PUBLIC_SUPABASE_ANON_KEY || import.meta.env.PUBLIC_SUPABASE_ANON_KEY;
 
   if (!supabaseUrl || !supabaseAnonKey) {
     return new Response(

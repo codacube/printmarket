@@ -1,5 +1,6 @@
 ---
 // Fetches public prints directly from Supabase (safe via RLS)
+import BaseLayout from '../layouts/BaseLayout.astro'
 import { createSupabaseServerClient } from '../lib/supabase';
 
 const supabase = createSupabaseServerClient(Astro.request, Astro.cookies);
@@ -9,18 +10,7 @@ const { data: photos } = await supabase
   .eq('is_published', true)
   .limit(24);
 ---
-
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <title>Print Marketplace</title>
-  </head>
-  <body class="max-w-6xl mx-auto p-8">
-    <header class="flex justify-between items-center mb-8">
-      <h1 class="text-3xl font-bold">Prints</h1>
-      <a href="/login" class="underline">Sell Your Photos</a>
-    </header>
-
+<BaseLayout title="Print Marketplace">
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
       {photos?.map((photo) => (
         <a href={`/${photo.photographers.handle}/${photo.slug}`} class="block border rounded p-3">
@@ -30,5 +20,4 @@ const { data: photos } = await supabase
         </a>
       ))}
     </div>
-  </body>
-</html>
+  </BaseLayout>

@@ -12,6 +12,10 @@ interface ImportMeta {
 
 declare namespace App {
   interface Locals {
+    supabase: import("@supabase/supabase-js").SupabaseClient<
+      import("./lib/types").Database
+    >;
+    session: import("@supabase/supabase-js").Session | null;
     user: import("@supabase/supabase-js").User | null;
     accessToken: string | null;
   }

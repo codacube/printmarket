@@ -18,6 +18,13 @@ pnpm-debug.log*
 .env.*
 !.env.example
 !.env.*.example
+.dev.vars*
+
+# private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
 
 # macOS-specific files
 .DS_Store

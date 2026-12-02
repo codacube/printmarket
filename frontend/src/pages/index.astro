@@ -1,0 +1,34 @@
+---
+// Fetches public prints directly from Supabase (safe via RLS)
+import { createSupabaseServerClient } from '../lib/supabase';
+
+const supabase = createSupabaseServerClient(Astro.request, Astro.cookies);
+const { data: photos } = await supabase
+  .from('photos')
+  .select('id, title, slug, preview_url, photographers(handle, display_name)')
+  .eq('is_published', true)
+  .limit(24);
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Print Marketplace</title>
+  </head>
+  <body class="max-w-6xl mx-auto p-8">
+    <header class="flex justify-between items-center mb-8">
+      <h1 class="text-3xl font-bold">Prints</h1>
+      <a href="/login" class="underline">Sell Your Photos</a>
+    </header>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {photos?.map((photo) => (
+        <a href={`/${photo.photographers.handle}/${photo.slug}`} class="block border rounded p-3">
+          <img src={photo.preview_url} alt={photo.title} class="w-full aspect-square object-cover" />
+          <h2 class="font-semibold mt-2">{photo.title}</h2>
+          <p class="text-sm text-gray-500">by @{photo.photographers.handle}</p>
+        </a>
+      ))}
+    </div>
+  </body>
+</html>

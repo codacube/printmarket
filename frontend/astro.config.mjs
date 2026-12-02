@@ -12,7 +12,10 @@ export default defineConfig({
     // Avoids needing Cloudflare Paid Image Resizing; R2 already serves optimized WebP
     imageService: "passthrough",
   }),
-
+  // Prevents @astrojs/cloudflare from requiring a Cloudflare KV binding
+  session: {
+    driver: "memory",
+  },
   vite: {
     plugins: [tailwindcss()],
   },

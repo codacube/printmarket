@@ -1,4 +1,5 @@
 // frontend/src/lib/supabase.ts
+import { env } from "cloudflare:workers";
 import { createServerClient, parseCookieHeader } from "@supabase/ssr";
 import type { AstroCookies } from "astro";
 import type { Database } from "./types";
@@ -7,9 +8,14 @@ export function createSupabaseServerClient(
   request: Request,
   cookies: AstroCookies,
 ) {
+  const supabaseUrl =
+    env.PUBLIC_SUPABASE_URL || import.meta.env.PUBLIC_SUPABASE_URL;
+  const supabaseAnonKey =
+    env.PUBLIC_SUPABASE_ANON_KEY || import.meta.env.PUBLIC_SUPABASE_ANON_KEY;
+
   return createServerClient<Database>(
-    import.meta.env.PUBLIC_SUPABASE_URL,
-    import.meta.env.PUBLIC_SUPABASE_ANON_KEY,
+    supabaseUrl,
+    supabaseAnonKey,
     {
       cookies: {
         getAll() {
